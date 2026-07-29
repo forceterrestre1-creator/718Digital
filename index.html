@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickShare - Envoi Rapide de Fichiers</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-paper-plane"></i> QuickShare</h1>
+            <p class="subtitle">Envoyez des fichiers et messages en un clin d'œil</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="contacts">
+                <i class="fas fa-address-book"></i> Contacts
+            </button>
+            <button class="tab-btn" data-tab="compose">
+                <i class="fas fa-edit"></i> Composer
+            </button>
+            <button class="tab-btn" data-tab="history">
+                <i class="fas fa-history"></i> Historique
+            </button>
+        </div>
+
+        <!-- Contacts Section -->
+        <div id="contacts" class="tab-content active">
+            <div class="section-header">
+                <h2><i class="fas fa-users"></i> Base de Données Contacts</h2>
+                <button class="btn-primary" onclick="openModal('addContactModal')">
+                    <i class="fas fa-plus"></i> Nouveau Contact
+                </button>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="searchContact" placeholder="Rechercher un contact..." onkeyup="searchContacts()">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <div class="contacts-grid" id="contactsList">
+                <!-- Contacts will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Compose Section -->
+        <div id="compose" class="tab-content">
+            <div class="section-header">
+                <h2><i class="fas fa-envelope-open-text"></i> Composer un Message</h2>
+            </div>
+
+            <div class="compose-form">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Destinataire(s)</label>
+                    <select id="recipientSelect" multiple size="5">
+                        <!-- Options will be loaded from contacts -->
+                    </select>
+                    <small>Ctrl+Clic pour sélectionner plusieurs contacts</small>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-file-alt"></i> Message</label>
+                    <textarea id="messageText" rows="4" placeholder="Votre message..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-paperclip"></i> Fichier Joint</label>
+                    <div class="file-upload">
+                        <input type="file" id="fileInput" onchange="handleFileSelect(event)">
+                        <div class="file-info" id="fileInfo">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Cliquez ou glissez un fichier ici</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-share-alt"></i> Méthode d'Envoi</label>
+                    <div class="send-options">
+                        <button class="send-option whatsapp" onclick="selectSendMethod('whatsapp')">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                        <button class="send-option sms" onclick="selectSendMethod('sms')">
+                            <i class="fas fa-sms"></i> SMS
+                        </button>
+                        <button class="send-option email" onclick="selectSendMethod('email')">
+                            <i class="fas fa-envelope"></i> Email
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn-send" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i> Envoyer
+                </button>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div id="history" class="tab-content">
+            <div class="section-header">
+                <h2><i class="fas fa-clock"></i> Historique des Envois</h2>
+                <button class="btn-secondary" onclick="clearHistory()">
+                    <i class="fas fa-trash"></i> Effacer
+                </button>
+            </div>
+
+            <div class="history-list" id="historyList">
+                <!-- History items will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Contact Modal -->
+    <div id="addContactModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addContactModal')">&times;</span>
+            <h2><i class="fas fa-user-plus"></i> Ajouter un Contact</h2>
+            <form onsubmit="addContact(event)">
+                <div class="form-group">
+                    <label>Nom</label>
+                    <input type="text" id="contactName" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" id="contactPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="contactEmail">
+                </div>
+                <button type="submit" class="btn-primary">Ajouter</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Import Contacts Modal -->
+    <div id="importModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('importModal')">&times;</span>
+            <h2><i class="fas fa-file-import"></i> Importer des Contacts</h2>
+            <div class="form-group">
+                <label>Format CSV (Nom, Téléphone, Email)</label>
+                <textarea id="importData" rows="6" placeholder="Jean Dupont,+33612345678,jean@email.com&#10;Marie Martin,+33698765432,marie@email.com"></textarea>
+            </div>
+            <button class="btn-primary" onclick="importContacts()">Importer</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
